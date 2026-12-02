@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이재경 HR 워크보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE a personal work portfolio, same look as the PDF resume and portfolio: black, white, hairline grid
+   IDEA an editorial grid sheet: section labels in a left rail, thin black rules, black label chips
+   PICTURE the working workboard mock, its left menu switching screens
+   COLOUR white ground, black ink, grey #6b6b6b for secondary text, #f3f3f3 planes; one fixed light palette
+   TYPE Inter 800 + Noto Sans KR 900 for display, 400/500 for text
+   LAYOUT top bar, huge title, meta grid, then labelled bands; below 760px the rail stacks above content */
+:root{color-scheme:light;--ink:#000;--sub:#5f5f5f;--line:#000;--soft:#e4e4e4;--plane:#f3f3f3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#111;font:16px/1.7 "Inter","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1600px;margin:0 auto;padding-inline:max(1.6vw,16px)}
+.br{display:inline}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:15px;letter-spacing:.02em}
+.menu{display:flex;gap:28px;font-size:14px;font-weight:600}
+.menu a{padding:8px 0;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:#000}
+.burger{display:none;background:none;border:0;width:44px;height:44px;margin-right:-10px;cursor:pointer;padding:12px}
+.burger i{display:block;height:2px;background:#000;margin:5px 0;transition:transform .2s}
+.burger[aria-expanded=true] i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.burger[aria-expanded=true] i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+/* hero */
+.hero{padding-top:clamp(48px,8vw,110px)}
+.hero .run{display:flex;justify-content:space-between;font-size:13px;font-weight:600;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.hero h1{font-weight:900;font-size:clamp(52px,10.5vw,148px);line-height:.95;letter-spacing:-.055em;margin:clamp(28px,4vw,48px) 0 clamp(18px,2.4vw,28px)}
+.hero .sub{font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
+.hero .desc{margin-top:16px;color:var(--sub);font-size:16px;max-width:36em}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(36px,5vw,64px)}
+.meta div{padding:18px 18px 20px 0}
+.meta div+div{padding-left:18px;border-left:1px solid var(--line)}
+.meta dt{font-size:12px;font-weight:700;letter-spacing:.04em}
+.meta dd{margin:6px 0 0;font-size:15px;font-weight:500}
+/* labelled band */
+.band{display:grid;grid-template-columns:170px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.band>.lab{padding:36px 24px 36px 0;border-right:1px solid var(--line)}
+.band>.lab h2{font-size:18px;font-weight:800;letter-spacing:0;line-height:1.25;white-space:nowrap;position:sticky;top:96px}
+.band>.lab p{font-size:13px;color:var(--sub);margin-top:8px;position:sticky;top:150px}
+.band>.con{padding:36px 0 44px 36px}
+.band h3.big{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.2;margin-bottom:12px}
+.band .lead{color:var(--sub);max-width:40em;margin-bottom:28px}
+/* stage: MacBook with the real workboard look */
+.showcase{border-bottom:1px solid #000;padding:40px 0 48px}
+.showcase .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+.showcase .head h2{font-size:18px;font-weight:800}
+.showcase .head h3{font-size:clamp(26px,3.2vw,40px);font-weight:800;letter-spacing:-.04em;line-height:1.2;margin-top:10px}
+.showcase .head p{color:var(--sub);max-width:30em}
+.mac{max-width:1300px;margin:0 auto}
+.lid{background:#1c1c1e;border-radius:18px 18px 0 0;padding:14px 14px 10px;box-shadow:inset 0 0 0 1px #3a3a3c,inset 0 0 0 3px #111}
+.cam{width:6px;height:6px;border-radius:50%;background:#2c2c2e;margin:-6px auto 6px;box-shadow:0 0 0 2px #151515}
+.screen{background:#fff;border-radius:4px;overflow:hidden;aspect-ratio:16/9.6;display:flex;flex-direction:column}
+.base{height:16px;background:linear-gradient(#e3e4e6,#b9bbbe);border-radius:0 0 14px 14px;margin:0 -3.5%;position:relative;box-shadow:0 18px 30px -18px rgba(0,0,0,.45)}
+.base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;transform:translateX(-50%);background:#a7a9ac;border-radius:0 0 8px 8px}
+.chrome{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#f1f2f4;border-bottom:1px solid #e5e7eb;font-size:11px;color:#5f6670}
+.chrome i{width:9px;height:9px;border-radius:50%}
+.chrome i:nth-child(1){background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.chrome em{font-style:normal;margin:0 auto;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:1px 40px}
+/* the app itself, mirroring the real workboard css */
+.wb{--line:#e5e7eb;--line2:#f0f1f3;--t2:#5f6670;--t3:#8b929b;--acc:#2370cd;--s2:#f7f8fa;--crit:#b52a2b;--good:#006c10;--warn:#8a5a00;flex:1;display:grid;grid-template-columns:clamp(150px,19%,212px) minmax(0,1fr);font:13px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;color:#191919;letter-spacing:-.01em;min-height:0}
+.wb aside{border-right:1px solid var(--line);padding:16px 10px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.wb .brand{font-weight:700;font-size:14.5px;padding:2px 8px 14px;display:flex;align-items:center;gap:8px}
+.wb .brand i{width:22px;height:22px;border-radius:6px;background:#111;color:#fff;font:800 9px/22px Inter,sans-serif;text-align:center;font-style:normal;flex:none}
+.wb .brand small{display:block;font-weight:400;font-size:11px;color:var(--t2)}
+.wb nav button{all:unset;--c:#64748b;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;color:#4b5563;border-left:3px solid transparent;font-size:12.5px;white-space:nowrap}
+.wb nav button .ic{width:22px;height:22px;flex:none;border-radius:6px;display:grid;place-items:center;font-size:11.5px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c)}
+.wb nav button:hover{background:color-mix(in srgb,var(--c) 6%,#fff)}
+.wb nav button[aria-selected=true]{background:color-mix(in srgb,var(--c) 11%,#fff);color:color-mix(in srgb,var(--c) 82%,#000);border-left-color:var(--c);font-weight:700}
+.wb nav button[aria-selected=true] .ic{background:var(--c);color:#fff}
+.wb nav button:focus-visible{outline:2px solid var(--c)}
+.wb nav .sep{height:1px;background:var(--line);margin:8px 4px}
+.wb .foot{margin-top:auto;font-size:10.5px;color:var(--t3);padding:8px}
+.wb main{padding:18px 22px;overflow:hidden;min-width:0}
+.wb .ph{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.wb .ph h1{font-size:19px;margin:0;letter-spacing:-.4px;font-weight:700}
+.wb .ph p{margin:1px 0 0;color:var(--t2);font-size:12px}
+.wb .ph .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.wb .btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:4px 10px;font-size:11.5px;white-space:nowrap;font-weight:500}
+.wb .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.wb .tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-4px 0 14px;font-size:12.5px}
+.wb .tabs span{padding:6px 12px;color:var(--t2);border-bottom:2px solid transparent;margin-bottom:-1px}
+.wb .tabs span.on{color:#191919;border-color:var(--acc);font-weight:700}
+.wb .gr{display:grid;gap:12px}
+.wb .c4{grid-template-columns:repeat(4,minmax(0,1fr))}.wb .c3{grid-template-columns:repeat(3,minmax(0,1fr))}.wb .c2{grid-template-columns:repeat(2,minmax(0,1fr))}.wb .c21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.wb .card{border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04);min-width:0}
+.wb .card h3{margin:0 0 10px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.wb .card h3 .sub{font-weight:400;color:var(--t3);font-size:11px}
+.wb .mc{--c:var(--acc);border-top:3px solid var(--c)}
+.wb .mc .mtop{display:flex;align-items:center;gap:6px;color:var(--t2);font-size:12px}
+.wb .mc .mtop .ic{width:22px;height:22px;border-radius:6px;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);display:grid;place-items:center;font-size:11px}
+.wb .mc .big{font-size:23px;font-weight:700;margin:8px 0 0;letter-spacing:-.5px;white-space:nowrap}
+.wb .mc .big small{font-size:12.5px;font-weight:500;color:var(--t2)}
+.wb .mc .mmeta{font-size:10.5px;color:var(--t3)}
+.wb .kpi .lbl{color:var(--t2);font-size:12px}
+.wb .kpi .val{font-size:23px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}
+.wb .kpi .val small{font-size:12.5px;font-weight:500;color:var(--t2)}
+.wb .tw{border:1px solid var(--line);border-radius:9px;overflow:auto}
+.wb table{border-collapse:collapse;width:100%;font-size:12px}
+.wb th,.wb td{padding:6px 9px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+.wb th{background:var(--s2);font-weight:600;color:var(--t2)}
+.wb td.n,.wb th.n{text-align:right;font-variant-numeric:tabular-nums}
+.wb tr.sec td{background:#fbfbfc;font-weight:700;color:#334155}
+.wb .chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:0 7px;border-radius:999px;border:1px solid var(--line);color:var(--t2);background:#fff;white-space:nowrap}
+.wb .chip .dot{width:6px;height:6px;border-radius:50%}
+.wb .chip.blue{background:#e8f1fc;color:#1d5fae;border-color:transparent}
+.wb .chip.good{color:var(--good);border-color:#8fd19a}
+.wb .chip.warn{color:var(--warn);border-color:#f5d27a}
+.wb .chip.crit{color:var(--crit);border-color:#eaa3a3}
+.wb .chip.pink{background:#fbe9f3;color:#a32f74;border-color:transparent}
+.wb .chip.gray{background:#eef1f4;color:#475569;border-color:transparent}
+.wb .neg{color:var(--crit);font-weight:700}
+.wb .dim{color:var(--t3)}
+.wb .li{display:grid;gap:7px;font-size:12px}
+.wb .li div{display:flex;gap:10px;align-items:baseline}
+.wb .li time{font-weight:700;min-width:3.6em;color:#334155;white-space:nowrap}
+.wb .hb{display:grid;gap:7px}
+.wb .hr{display:grid;grid-template-columns:5.6em minmax(0,1fr) 2em;gap:8px;align-items:center;font-size:12px}
+.wb .hr .nm{color:var(--t2);white-space:nowrap;overflow:hidden}
+.wb .hr i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--c,#2370cd)}
+.wb .hr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.wb .ox{display:flex;gap:8px;flex-wrap:wrap}
+.wb .on-card{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:12px;background:#fff;min-width:7.5em}
+.wb .on-card b{display:block;font-size:13px}
+.wb .on-card.sel{border-color:#0f6f9e;box-shadow:0 0 0 2px color-mix(in srgb,#0f6f9e 25%,#fff);background:#f1f8fc}
+.wb .lvl{font-size:11px;color:var(--t3);margin:12px 0 6px}
+.wb .alert{background:#fff4ec;border:1px solid #fbd4bc;color:#9a4210;border-radius:9px;padding:7px 11px;font-size:12px;margin-top:10px;font-weight:600}
+.wb .sample{font-size:10.5px;color:var(--t3);margin-top:10px}
+/* notes under the screen */
+.notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:0;border-top:2px solid #000;margin-top:40px}
+.notes>div{padding:20px 24px 4px 0}
+.notes>div+div{padding-left:24px;border-left:1px solid #000}
+.notes .tag{font-size:12px;font-weight:700;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
+.notes .tag i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.notes h3{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-.04em;line-height:1.3;margin-top:8px}
+.notes .pain{font-size:16px;font-weight:700;line-height:1.5;background:#000;color:#fff;padding:12px 14px;margin-top:14px}
+.notes dt{font-size:13px;font-weight:800;margin-bottom:6px}
+.notes dd{margin:0;color:#333;font-size:15px}
+.notes ul{margin:0;padding-left:1.1em;display:grid;gap:5px;color:#222;font-size:15px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tools span{font-size:12px;font-weight:700;background:#000;color:#fff;padding:3px 9px}
+.pager{display:flex;gap:8px;margin-top:18px}
+.pager button{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:0 18px;border:1px solid #000;background:#fff;color:#000;cursor:pointer}
+.pager button:hover{background:#000;color:#fff}
+.pager button:focus-visible{outline:2px solid #000;outline-offset:2px}
+@media(max-width:1080px){.wb{font-size:12px}.wb .c4{grid-template-columns:repeat(2,minmax(0,1fr))}.screen{aspect-ratio:auto;min-height:560px}.notes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.notes>div:last-child{grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid #000}}
+@media(max-width:760px){
+ .lid{padding:8px 8px 6px;border-radius:12px 12px 0 0}.cam{display:none}.base{height:10px}
+ .screen{min-height:0}
+ .wb{grid-template-columns:minmax(0,1fr)}
+ .wb aside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
+ .wb .brand,.wb .foot,.wb nav .sep{display:none}
+ .wb nav{display:flex;gap:4px}
+ .wb main{padding:14px}
+ .wb .c3,.wb .c21,.wb .c2{grid-template-columns:minmax(0,1fr)}
+ .chrome em{padding:1px 12px}
+ .notes{grid-template-columns:minmax(0,1fr)}
+ .notes>div+div{border-left:0;padding-left:0;border-top:1px solid #000}
+ .notes>div{padding-right:0}
+}
+/* flow: AX analysis */
+.diag{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #000;border-left:1px solid #000;margin-bottom:40px}
+.diag>div{border-right:1px solid #000;border-bottom:1px solid #000;padding:18px 18px 20px}
+.diag .n{font-size:12px;font-weight:800;letter-spacing:.04em}
+.diag h4{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:8px 0 6px;line-height:1.3}
+.diag p{font-size:14px;color:#444}
+.diag .fix{margin-top:12px;padding-top:10px;border-top:1px solid var(--soft);font-size:13.5px;font-weight:700}
+.diag .fix span{display:inline-block;background:#000;color:#fff;padding:1px 7px;margin-right:6px;font-size:11.5px}
+.mx{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:44px}
+.mx th,.mx td{border-bottom:1px solid var(--soft);padding:10px 8px;text-align:center}
+.mx th{font-size:12.5px;font-weight:700;vertical-align:bottom}
+.mx th:first-child,.mx td:first-child{text-align:left;padding-left:0;font-weight:700;white-space:nowrap}
+.mx thead tr{border-bottom:1px solid #000}
+.mx td i{display:inline-block;width:16px;height:16px;background:#000}
+.mx td i.o{background:#fff;border:1px solid #000}
+.mxw{overflow-x:auto}
+.cases{display:flex;gap:0;border:1px solid #000;overflow-x:auto;margin-bottom:0}
+.cases button{all:unset;cursor:pointer;flex:1 0 auto;text-align:center;padding:12px 16px;font-size:14px;font-weight:700;border-right:1px solid #000;white-space:nowrap}
+.cases button:last-child{border-right:0}
+.cases button[aria-selected=true]{background:#000;color:#fff}
+.cases button:hover:not([aria-selected=true]){background:var(--plane)}
+.cases button:focus-visible{outline:2px solid #000;outline-offset:-4px}
+.case{border:1px solid #000;border-top:0;padding:28px clamp(16px,2.4vw,32px) 30px}
+.case .ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 24px;flex-wrap:wrap;margin-bottom:22px}
+.case .ttl h4{font-size:clamp(22px,2.4vw,30px);font-weight:800;letter-spacing:-.04em;line-height:1.25}
+.case .score{display:flex;gap:0;border:1px solid #000}
+.case .score div{padding:8px 14px;text-align:center}
+.case .score div+div{border-left:1px solid #000}
+.case .score b{display:block;font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.1}
+.case .score span{font-size:11.5px;font-weight:600;color:var(--sub)}
+.lane{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--soft)}
+.lane>b{font-size:13px;font-weight:900;letter-spacing:.04em;padding-top:8px}
+.lane.after>b{color:#000}
+.lane.before>b{color:#8a8a8a}
+.st{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px 0}
+.st .s{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border:1px solid #000;min-width:7.5em;max-width:13em;font-size:13.5px;font-weight:600;line-height:1.35;background:#fff}
+.st .s small{font-size:11px;font-weight:600;color:#777}
+.st .s.m{border-style:dashed;border-color:#9a9a9a;color:#555}
+.st .s.a{background:#000;color:#fff;border-color:#000}
+.st .s.a small{color:#bdbdbd}
+.st .s.h{border-width:2px}
+.st .ar{align-self:center;padding:0 8px;color:#9a9a9a;font-size:14px}
+.st .pain{flex-basis:100%;font-size:13px;color:#8a8a8a;margin-top:4px}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #000;margin-top:8px}
+.why3>div{padding:16px 18px 4px 0}
+.why3>div+div{padding-left:18px;border-left:1px solid #000}
+.why3 dt{font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:6px}
+.why3 dd{margin:0;font-size:14.5px;color:#222}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:14px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:18px;height:12px;border:1px solid #000}
+@media(max-width:1080px){.diag{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .diag{grid-template-columns:minmax(0,1fr)}
+ .lane{grid-template-columns:minmax(0,1fr);gap:8px}
+ .lane>b{padding-top:0}
+ .st{flex-direction:column;align-items:stretch}
+ .st .s{max-width:none}
+ .st .ar{align-self:flex-start;padding:2px 0 2px 14px;transform:rotate(90deg)}
+ .why3{grid-template-columns:minmax(0,1fr)}
+ .why3>div+div{border-left:0;padding-left:0;border-top:1px solid var(--soft)}
+ .cases button{flex:none}
+}
+/* automation */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #000;border-left:1px solid #000}
+.grid2>*{border-right:1px solid #000;border-bottom:1px solid #000;padding:24px}
+.grid2 h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.grid2 p{color:#333;font-size:15px}
+.grid2 .fl{margin-top:14px;font-size:13px;font-weight:600;border-top:1px solid var(--soft);padding-top:10px}
+/* principle + numbers */
+.grid2 em{font-style:normal;font-weight:700;color:#000}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:1px solid #000}
+.nums div{padding:20px 20px 4px 0}
+.nums div+div{padding-left:20px;border-left:1px solid #000}
+.nums b{display:block;font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.05em;line-height:1.05;white-space:nowrap}
+.nums span{display:block;font-size:14px;color:var(--sub);margin-top:8px}
+/* footer */
+footer{padding:56px 0 32px}
+footer .outline{font-weight:900;font-size:clamp(48px,12vw,170px);letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px #000;white-space:nowrap;overflow:hidden}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;border-top:1px solid #000;padding-top:16px;margin-top:20px;font-size:13px;font-weight:600}
+/* responsive */
+@media(max-width:1080px){.band{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:760px){
+ .menu{display:none;position:absolute;left:0;right:0;top:60px;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid #000;padding:0 max(4vw,20px)}
+ .menu.open{display:flex}
+ .menu a{padding:14px 0;border-bottom:1px solid var(--soft);font-size:16px}
+ .burger{display:block}
+ .br{display:none}
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .meta div:nth-child(3){padding-left:0;border-left:0}
+ .meta div:nth-child(n+3){border-top:1px solid #000}
+ .band{grid-template-columns:minmax(0,1fr)}
+ .band>.lab{border-right:0;border-bottom:1px solid #000;padding:20px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+ .band>.lab h2,.band>.lab p{position:static;margin:0}
+ .band>.con{padding:24px 0 36px}
+ .grid2{grid-template-columns:minmax(0,1fr)}
+ .grid2>*{padding:20px}
+ .flow{grid-template-columns:minmax(0,1fr);gap:10px}
+ .nums{grid-template-columns:minmax(0,1fr)}
+ .nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--soft)}
+ .nums div{padding:16px 0}
+}
+@media(max-width:480px){.hero .run span:last-child{display:none}}
+@media(prefers-reduced-motion:no-preference){.wb main>*{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#top">LEE JAEKYOUNG</a>
+ <nav class="menu" id="menu"><a href="#board">Workboard</a><a href="#flow">AX Analysis</a><a href="#auto">Automation</a><a href="#principle">Principle</a></nav>
+ <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</div></header>
+
+<main id="top">
+<section class="hero wrap">
+ <div class="run"><span>PORTFOLIO, HR 업무 자동화</span><span>2026</span></div>
+ <h1>HR<br>WORKBOARD</h1>
+ <p class="sub">흩어진 인사 엑셀 7개,<br>화면 하나로.</p>
+ <p class="desc">입퇴사부터 연차 수당 정산까지, 매일 확인하고 매달 보고하는 인사 현황을 한 곳에서 관리하는 대시보드 기획 및 개발.</p>
+ <dl class="meta">
+  <div><dt>ROLE</dt><dd>기획 · 개발 · 운영</dd></div>
+  <div><dt>PERIOD</dt><dd>2026.11 ~ 운영 중</dd></div>
+  <div><dt>STACK</dt><dd>Node.js · SQLite · PowerShell</dd></div>
+  <div><dt>BUILT WITH</dt><dd>Claude Code</dd></div>
+ </dl>
+</section>
+
+<div class="wrap">
+<section class="showcase" id="board">
+ <div class="head">
+  <div><h2>WORKBOARD</h2><h3>메뉴별로 보는<br>실제 워크보드 화면</h3></div>
+ </div>
+ <div class="mac">
+  <div class="lid"><div class="cam"></div>
+   <div class="screen">
+    <div class="chrome"><i></i><i></i><i></i><em>localhost:3100</em></div>
+    <div class="wb">
+     <aside>
+      <div class="brand"><i>HR</i><span>HR 워크보드<small>이재경님, 좋은 아침이에요</small></span></div>
+      <nav id="side" role="tablist" aria-label="워크보드 메뉴"></nav>
+      <div class="foot">매일 첫 실행 시 자동 백업</div>
+     </aside>
+     <main id="screen" role="tabpanel"></main>
+    </div>
+   </div>
+  </div>
+  <div class="base"></div>
+ </div>
+ <div class="notes" id="notes" aria-live="polite"></div>
+</section>
+
+<section class="band" id="flow">
+ <div class="lab"><h2>AX ANALYSIS</h2><p>비효율 진단과 개선</p></div>
+ <div class="con">
+  <h3 class="big">일이 느렸던 이유는<br>사람이 아니라 구조</h3>
+  <p class="lead">HR 실무 6개 업무를 단계별로 쪼개 보니 비효율은 네 가지 유형으로 반복. 유형마다 다른 방식으로 해결.</p>
+
+  <div class="diag">
+   <div><p class="n">PATTERN 1</p><h4>데이터가<br>여러 곳에 흩어짐</h4><p>같은 사람 정보가 엑셀 탭, 메일, 그룹웨어, 채용 시스템에 각각 존재.</p><p class="fix"><span>해결</span>원본 하나로 통합</p></div>
+   <div><p class="n">PATTERN 2</p><h4>옮겨 적고<br>눈으로 대조</h4><p>시스템 화면을 보며 엑셀에 다시 입력하고, 두 기록을 눈으로 맞춰 봄.</p><p class="fix"><span>해결</span>시스템 연동·자동 대조</p></div>
+   <div><p class="n">PATTERN 3</p><h4>보고할 때마다<br>다시 가공</h4><p>이미 있는 데이터를 보고 양식에 맞추느라 표를 새로 만들고 꾸밈.</p><p class="fix"><span>해결</span>보고 양식 그대로 출력</p></div>
+   <div><p class="n">PATTERN 4</p><h4>후속 조치를<br>기억에 의존</h4><p>수습 만료, 미공유, 증빙 회신처럼 날짜가 지나야 생각나는 일.</p><p class="fix"><span>해결</span>트리거·알림 자동화</p></div>
+  </div>
+
+  <div class="mxw"><table class="mx">
+   <thead><tr><th>업무</th><th>1 데이터 분산</th><th>2 옮겨 적기·대조</th><th>3 보고 재가공</th><th>4 기억 의존</th></tr></thead>
+   <tbody id="mx"></tbody></table></div>
+
+  <div class="cases" role="tablist" aria-label="개선 사례" id="cases"></div>
+  <div class="case" id="case" role="tabpanel"></div>
+  <div class="key"><span><i style="border-style:dashed;border-color:#9a9a9a"></i>수작업</span><span><i style="background:#000"></i>자동 처리</span><span><i style="border-width:2px"></i>사람이 판단·검수</span></div>
+ </div>
+</section>
+
+<section class="band" id="auto">
+ <div class="lab"><h2>AUTOMATION</h2><p>워크보드 밖 자동화</p></div>
+ <div class="con">
+  <h3 class="big">채용 실무의<br>반복 업무를 덜어냄</h3>
+  <p class="lead">매일 반복되던 업무를 하나씩 분리해 자동화. 모든 발송 전에 초안·미리보기 확인 단계 유지.</p>
+  <div class="grid2" id="others"></div>
+ </div>
+</section>
+
+<section class="band" id="principle">
+ <div class="lab"><h2>PRINCIPLE</h2><p>만들면서 지킨 것</p></div>
+ <div class="con">
+  <h3 class="big">편한 도구보다<br>믿을 수 있는 도구</h3>
+  <div class="grid2" style="margin-top:24px">
+   <div><h3>원본은 하나</h3><p>엑셀은 최초 이관에만 사용, 이후 <em>워크보드 입력값이 원본</em>. 재업로드해도 빈칸이 기존 값을 덮어쓰지 않도록 병합.</p></div>
+   <div><h3>발송은 사람이</h3><p>자금팀·파견사·PI팀 메일 모두 <em>Outlook 초안까지만</em> 생성. 받는 사람과 표 서식은 지난 실제 메일 기준.</p></div>
+   <div><h3>인사 데이터는 PC 안에</h3><p>서버 없이 로컬 실행, 가져오기·삭제 직전마다 <em>자동 스냅샷</em>. 팀장 공유는 보기 전용 파일 또는 사번 로그인으로 제한.</p></div>
+   <div><h3>보고 양식은 기존 그대로</h3><p>새 양식 없이 <em>원래 쓰던 보고서 모양</em>으로 표 복사, PDF, PPT용 이미지 한 장, 원본 엑셀 사본 생성.</p></div>
+  </div>
+  <div class="nums">
+   <div><b>398칸</b><span>연말 연차 정산 엑셀에 자동으로 채운 날짜 칸</span></div>
+   <div><b>6,297건</b><span>2024·2025년 휴가 사용 기록을 시트에서 읽어 이관</span></div>
+   <div><b>08:00</b><span>매일 면접 평가자에게 브리핑 메일 자동 발송</span></div>
+  </div>
+ </div>
+</section>
+</div>
+</main>
+
+<footer class="wrap">
+ <div class="outline">PORTFOLIO.</div>
+ <div class="row"><span>이재경 · HR팀 채용·인사운영</span><span>Node.js · SQLite · PowerShell · Outlook·Excel 자동화 · 그리팅 API</span><span>© 2026</span></div>
+</footer>
+
+<script>
+{
+const M=[
+{id:'home',name:'전체 현황',ic:'▦',c:'#475569',tag:'전체 현황',title:'아침에 여는 첫 화면',
+ problem:'재직 인원·오늘 지각·오늘 휴가·이번 주 일정 확인에 엑셀 4개와 캘린더를 각각 열어야 하는 구조.',
+ built:['오늘 기준 재직 인원과 이번 달 입사·퇴사','근태 시스템에서 바로 읽어 온 오늘 지각 인원','구글 캘린더와 입사·면접 예정을 합친 7일 일정','해야 할 일 메모, 팀장 공유용 보기 전용 내보내기'],
+ tools:['Node.js','SQLite','Google Calendar iCal'],
+ screen:`<div class="ph"><div><h1>전체 현황</h1><p>12월 2일 (수) · 이재경님, 좋은 아침이에요</p></div><div class="r"><span class="btn">⏰ 수습 만료 도래 1명</span><span class="btn">HTML로 내보내기</span></div></div>
+ <div class="gr c4">
+  <div class="card mc" style="--c:#2370cd"><div class="mtop"><span class="ic">⇄</span>입퇴사자 현황</div><div class="big">입 3 <small>· 퇴 1</small></div><div class="mmeta">최근 업데이트 2026-12-01 17:40</div></div>
+  <div class="card mc" style="--c:#0f6f9e"><div class="mtop"><span class="ic">◫</span>재직 인원</div><div class="big">128<small>명</small></div><div class="mmeta">최근 업데이트 2026-12-01 17:40</div></div>
+  <div class="card mc" style="--c:#e0621f"><div class="mtop"><span class="ic">◷</span>오늘 지각</div><div class="big">2<small>명</small></div><div class="mmeta">근태 대시보드 09:12 기준</div></div>
+  <div class="card mc" style="--c:#c0398a"><div class="mtop"><span class="ic">✈</span>오늘 휴가</div><div class="big">6<small>명</small></div><div class="mmeta">연차 4 · 반차 2</div></div>
+ </div>
+ <div class="gr c21" style="margin-top:12px">
+  <div class="card"><h3>이번 주 일정 <span class="sub">오늘부터 7일 · 구글 캘린더 + HR 예정</span></h3><div class="li">
+   <div><time>12/2 수</time><span><span class="chip blue">면접</span> 백엔드 개발 2명 · 14:00</span></div>
+   <div><time>12/3 목</time><span><span class="chip good">입사</span> 한서윤 · 연구소 SW1팀</span></div>
+   <div><time>12/4 금</time><span><span class="chip warn">수습 만료</span> 오지훈 · 사업2담당</span></div>
+   <div><time>12/7 월</time><span><span class="chip gray">파견</span> 11월 근태 파견사 공유</span></div>
+   <div><time>12/8 화</time><span><span class="chip blue">면접</span> 회로 설계 1명 · 10:30</span></div></div></div>
+  <div class="card"><h3>해야 할 일</h3><div class="li">
+   <div><time>☐</time><span>연말 정산 엑셀 담당자 전달</span></div>
+   <div><time>☐</time><span>지원금 입금 증빙 회신 2건</span></div>
+   <div><time>☐</time><span>법정의무교육 미이수자 안내</span></div>
+   <div><time class="dim">☑</time><span class="dim">입퇴사 공유 메일</span></div></div></div>
+ </div>`},
+{id:'move',name:'입퇴사자 현황',ic:'⇄',c:'#2370cd',tag:'입퇴사자 현황',title:'입사부터 퇴사까지 한 사람의 이력',
+ problem:'입사·수습 통과·정규직 전환·전환배치 이력이 엑셀 탭과 메일에 분산. 공유 메일 작성 때마다 재취합 필요.',
+ built:['등록 폼 하나로 입사·퇴사·입사취소·정규직 전환·전환배치 기록','계약 종료일 자동 계산, 수습 만료 D-14부터 알림','지난 건만 골라 PI팀·경영지원팀 공유 메일 초안 생성','입사자·퇴사자·전환배치 검색 탭'],
+ tools:['SQLite','Outlook COM','PowerShell'],
+ screen:`<div class="ph"><div><h1>입퇴사자 현황</h1><p>월별 입사·퇴사 인원과 법인·부서별 증감</p></div><div class="r"><span class="btn">✉ 공유 메일 초안</span><span class="btn pri">+ 등록</span></div></div>
+ <div class="tabs"><span class="on">현황</span><span>입사자</span><span>퇴사자</span><span>전환배치</span></div>
+ <div class="gr c3"><div class="card kpi"><div class="lbl">2026년 입사</div><div class="val">24<small>명</small></div></div><div class="card kpi"><div class="lbl">2026년 퇴사</div><div class="val">11<small>명</small></div></div><div class="card kpi"><div class="lbl">1년 내 퇴사</div><div class="val" style="color:#b52a2b">3<small>명</small></div></div></div>
+ <div class="tw" style="margin-top:12px"><table><thead><tr><th>구분</th><th>이름</th><th>법인</th><th>소속</th><th>고용형태</th><th class="n">일자</th></tr></thead><tbody>
+ <tr><td><span class="chip good">입사</span></td><td>한서윤</td><td>A법인</td><td>연구소 SW1팀</td><td>정규직</td><td class="n">2026.12.03</td></tr>
+ <tr><td><span class="chip warn">수습 만료</span></td><td>오지훈</td><td>A법인</td><td>사업2담당</td><td>계약직</td><td class="n">2026.12.04</td></tr>
+ <tr><td><span class="chip blue">정규직 전환</span></td><td>김도현</td><td>A법인</td><td>HW팀</td><td>계약직 → 정규직</td><td class="n">2026.12.01</td></tr>
+ <tr><td><span class="chip gray">전환배치</span></td><td>배민준</td><td>A법인</td><td>품질팀 → 구매팀</td><td>정규직</td><td class="n">2026.12.01</td></tr>
+ <tr><td><span class="chip crit">퇴사</span></td><td>윤가은</td><td>B법인</td><td>경영지원팀</td><td>정규직</td><td class="n">2026.11.28</td></tr></tbody></table></div>`},
+{id:'head',name:'재직 인원 현황',ic:'◫',c:'#0f6f9e',tag:'재직 인원 현황',title:'오늘 날짜로 다시 세는 조직도',
+ problem:'재직 명단 엑셀은 받은 날 기준에 고정. 오늘 인원 파악에 이후 입퇴사를 수작업으로 가감.',
+ built:['재직 명단 + 이후 입퇴사 기록을 계산으로 합친 오늘 인원','그룹 → 담당 → 팀 단계별로 펼치는 조직 탐색','팀장 미지정 팀, 평균 근속, 사원구분 비율 요약','채용기안서와 같은 모양의 인원 현황 표 PDF'],
+ tools:['SQLite','Canvas'],
+ screen:`<div class="ph"><div><h1>재직 인원 현황</h1><p>기준일 재직 인원과 담당·팀별 인원, 입사·퇴사 예정</p></div><div class="r"><span class="btn">PDF로 내보내기</span></div></div>
+ <div class="tabs"><span class="on">조직 탐색</span><span>전체 지도</span><span>목록</span></div>
+ <div class="gr c21"><div>
+  <div class="lvl">대표이사 · 128명</div><div class="ox"><div class="on-card"><b>사업1그룹</b>34명</div><div class="on-card sel"><b>연구소</b>52명</div><div class="on-card"><b>사업2그룹</b>17명</div><div class="on-card"><b>경영지원</b>25명</div></div>
+  <div class="lvl">연구소 · 담당</div><div class="ox"><div class="on-card"><b>SW1담당</b>14명</div><div class="on-card sel"><b>SW2담당</b>12명</div><div class="on-card"><b>HW담당</b>15명</div><div class="on-card"><b>해외R&amp;D</b>11명</div></div>
+  <div class="lvl">SW2담당 · 팀</div><div class="ox"><div class="on-card"><b>플랫폼팀</b>7명 · 팀장 정하람</div><div class="on-card"><b>펌웨어팀</b>5명 · <span style="color:#b52a2b">팀장 미지정</span></div></div></div>
+  <div class="card"><h3>SW2담당 요약</h3><div class="li"><div><time>재직</time><span>12명</span></div><div><time>입사 예정</time><span>1명 · 12/3</span></div><div><time>평균 근속</time><span>6.4년</span></div><div><time>정규직</time><span>92%</span></div></div></div>
+ </div>`},
+{id:'rec',name:'채용 진행 현황',ic:'◎',c:'#00957a',tag:'채용 진행 현황',title:'그리팅에서 바로 만드는 주간 보고',
+ problem:'채용 시스템(그리팅) 화면을 보며 주간 보고 표를 매주 수기로 작성.',
+ built:['진행 중인 공고만 그리팅 API로 가져와 표로 정리','칸을 눌러 바로 고치면 저장, 직접 고친 값이 우선','진행 중·보류·완료 구역 표를 메일에 그대로 붙는 HTML로 복사','다가오는 면접과 면접비 수령증 바로 출력'],
+ tools:['그리팅 API','Word 자동화'],
+ screen:`<div class="ph"><div><h1>채용 진행 현황</h1><p>그리팅 공고 기준 진행·보류·완료 현황과 주간 보고</p></div><div class="r"><span class="btn">⟳ 그리팅 새로고침</span><span class="btn pri">표 복사</span></div></div>
+ <div class="gr c21"><div class="card"><h3>(2026.11 기준 채용 현황)</h3><div class="tw"><table><thead><tr><th>Status</th><th>담당</th><th>팀</th><th>직무</th><th>입사일</th></tr></thead><tbody>
+  <tr class="sec"><td colspan="5">● 진행 중 3건</td></tr>
+  <tr><td><span class="chip blue">on track</span></td><td>연구소</td><td>SW2팀</td><td>백엔드 개발</td><td class="dim">-</td></tr>
+  <tr><td><span class="chip blue">on track</span></td><td>사업1담당</td><td>기술영업팀</td><td>네트워크 영업</td><td class="dim">-</td></tr>
+  <tr><td><span class="chip blue">on track</span></td><td>연구소</td><td>HW팀</td><td>회로 설계</td><td class="dim">-</td></tr>
+  <tr class="sec"><td colspan="5">● 보류 1건</td></tr>
+  <tr><td><span class="chip warn">on hold</span></td><td>경영지원</td><td>재무팀</td><td>세무 회계</td><td class="dim">-</td></tr>
+  <tr class="sec"><td colspan="5">● 완료 1건</td></tr>
+  <tr><td><span class="chip good">completed</span></td><td>연구소</td><td>SW1팀</td><td>임베디드 SW</td><td>12.03</td></tr></tbody></table></div></div>
+  <div class="card"><h3>다가오는 면접</h3><div class="li"><div><time>12/2</time><span>백엔드 개발 · 2명<br><span class="btn">수령증</span></span></div><div><time>12/8</time><span>회로 설계 · 1명<br><span class="btn">수령증</span></span></div><div><time>12/10</time><span>네트워크 영업 · 1명</span></div></div></div></div>`},
+{id:'late',name:'근태 지각 현황',ic:'◷',c:'#e0621f',tag:'근태 지각 현황',title:'부서장 보고용 한 장까지',
+ problem:'근태 raw에서 인원별 지각 횟수 집계, 보고용 표 별도 편집. 매달 반복 작업.',
+ built:['근태 대시보드 API에서 이번 달 지각을 바로 가져오기','09:00 정각 출근 제외 등 회사 기준으로 다시 집계','이번 달 2회 이상, 여러 달 반복 지각 강조','PPT에 붙일 보고용 한 장 PNG, 상세 명단 PDF'],
+ tools:['근태 시스템 API','Edge headless'],
+ screen:`<div class="ph"><div><h1>근태 지각 현황</h1><p>월초부터 기준일까지 누적 지각 · 주간 보고용</p></div><div class="r"><span class="btn">⟳ 근태 대시보드에서 가져오기</span><span class="btn pri">PNG 저장</span></div></div>
+ <div class="gr c3"><div class="card kpi"><div class="lbl">오늘 지각</div><div class="val">2<small>명</small></div></div><div class="card kpi"><div class="lbl">이번 달 2회 이상</div><div class="val" style="color:#e0621f">3<small>명</small></div></div><div class="card kpi"><div class="lbl">출근 미태그 (14시 이후)</div><div class="val">1<small>명</small></div></div></div>
+ <div class="gr c2" style="margin-top:12px"><div class="card"><h3>2회 이상 지각 <span class="sub">11월</span></h3><div class="tw"><table><thead><tr><th>이름</th><th>부서</th><th class="n">횟수</th><th>일자·시각</th></tr></thead><tbody>
+  <tr style="background:#fff4ec"><td><b>정하람</b></td><td>SW2팀</td><td class="n"><b style="color:#c2410c">4회</b></td><td>11/4 09:07 외</td></tr><tr><td>문태호</td><td>구매팀</td><td class="n">2회</td><td>11/12 09:21</td></tr><tr><td>서지안</td><td>HW팀</td><td class="n">2회</td><td>11/18 09:03</td></tr></tbody></table></div>
+  <div class="alert">최다 지각 ≫ 부서장 주의 검토 여부</div></div>
+  <div class="card"><h3>부서별 지각</h3><div class="hb" style="--c:#e0621f"><div class="hr"><span class="nm">SW2팀</span><i style="width:100%"></i><span>6</span></div><div class="hr"><span class="nm">HW팀</span><i style="width:67%"></i><span>4</span></div><div class="hr"><span class="nm">구매팀</span><i style="width:50%"></i><span>3</span></div><div class="hr"><span class="nm">기술영업팀</span><i style="width:33%"></i><span>2</span></div><div class="hr"><span class="nm">품질팀</span><i style="width:17%"></i><span>1</span></div></div></div></div>`},
+{id:'leave',name:'휴가 · 연차 현황',ic:'✈',c:'#c0398a',tag:'휴가 · 연차 현황',title:'내 실제 연차, 바로 확인',
+ pain:'직원은 내 실제 연차를 확인하기 어렵고, 담당자는 문의마다 직접 계산',
+ problem:'그룹웨어 잔여는 회계연도 기준이라 입사일 기준 실제 연차와 차이 발생. 직원 문의가 올 때마다 담당자가 연차 엑셀과 그룹웨어 결재를 대조해 수기 계산. 누락·이중 입력은 연말 정산 때에야 발견.',
+ built:['직원별 입사일 기준 실제 잔여와 그룹웨어 잔여를 나란히 표시','북마크 한 번으로 그룹웨어 결재·사용내역·잔여 가져오기','결재 중 휴가는 합계 제외, 같은 휴가는 1회만 반영','연말 수당 정산용 원본 엑셀 사본을 자동으로 채움'],
+ tools:['그룹웨어 API','Excel COM','pdf-lib'],
+ screen:`<div class="ph"><div><h1>휴가 · 연차 현황</h1><p>그룹웨어 휴가신청서 → 사용 기록 · 사람별 발생·사용·잔여 · 연말 정산 엑셀</p></div><div class="r"><span class="btn">그룹웨어 가져오기</span><span class="btn pri">연말 정산 엑셀</span></div></div>
+ <div class="gr c3"><div class="card kpi"><div class="lbl">오늘 처리할 휴가신청서</div><div class="val" style="color:#c0398a">3<small>건</small></div></div><div class="card kpi"><div class="lbl">오늘 휴가</div><div class="val">6<small>명</small></div></div><div class="card kpi"><div class="lbl">연차 마이너스 5일 초과</div><div class="val" style="color:#b52a2b">1<small>명</small></div></div></div>
+ <div class="tw" style="margin-top:12px"><table><thead><tr><th>이름</th><th>부서</th><th>입사일</th><th class="n">발생</th><th class="n">사용</th><th class="n">입사일 기준 잔여</th><th class="n">그룹웨어 잔여</th></tr></thead><tbody>
+ <tr><td>한도윤</td><td>SW1팀</td><td>2021.04.12</td><td class="n">17</td><td class="n">11.5</td><td class="n"><b style="color:#c0398a">5.5</b></td><td class="n dim">6.0</td></tr>
+ <tr><td>최유나</td><td>재무팀</td><td>2025.08.01</td><td class="n">4</td><td class="n">3</td><td class="n"><b style="color:#c0398a">1</b></td><td class="n dim">1</td></tr>
+ <tr><td>이서준</td><td>구매팀</td><td>2023.11.20</td><td class="n">16</td><td class="n">9</td><td class="n"><b style="color:#c0398a">7</b></td><td class="n dim">8.5</td></tr>
+ <tr><td>강시우</td><td>HW팀</td><td>2019.02.18</td><td class="n">18</td><td class="n">24</td><td class="n neg">-6</td><td class="n dim">-5.5</td></tr></tbody></table></div>
+ <p class="sample"><span class="chip pink">결재 중 2건</span> 승인 전 휴가는 합계 제외</p>`},
+{id:'disp',name:'파견직 관리 현황',ic:'⌂',c:'#6a4ce2',tag:'파견직 관리 현황',title:'고정 OT 검증과 파견사 공유',
+ problem:'파견 직원 일별 출퇴근 기준 고정 OT 35시간 초과 여부를 매달 수식 엑셀로 검증, 파견사 공유도 별도 관리.',
+ built:['근태 raw 업로드 한 번으로 그 달만 병합','인정 연장근무 = 퇴근 − 18:00 − 저녁 휴게 1시간','연차는 휴가·연차 현황에서 자동으로 가져옴','매월 1일부터 공유할 때까지 지난달 미공유 알림'],
+ tools:['SQLite','.xls 파싱'],
+ screen:`<div class="ph"><div><h1>파견직 관리 현황</h1><p>파견근로자 월별 고정 OT·지각·연차 → 매월 1일 파견사 공유</p></div><div class="r"><span class="btn pri">근태 raw 업로드</span></div></div>
+ <div class="alert" style="margin:0 0 12px;background:#f3f0fe;border-color:#d9d0fb;color:#4b33b5">11월 근태를 아직 파견사에 공유하지 않았어요</div>
+ <div class="gr c21"><div class="tw"><table><thead><tr><th>월</th><th class="n">근무일</th><th class="n">인정 연장</th><th class="n">고정 OT 대비</th><th class="n">지각</th><th class="n">연차</th><th>공유</th></tr></thead><tbody>
+  <tr><td>2026-11</td><td class="n">20</td><td class="n">31.5h</td><td class="n">90%</td><td class="n">1</td><td class="n">1.5</td><td><span class="chip warn">미공유</span></td></tr>
+  <tr><td>2026-10</td><td class="n">19</td><td class="n">28.0h</td><td class="n">80%</td><td class="n">0</td><td class="n">2</td><td><span class="chip good">✓ 11.03</span></td></tr>
+  <tr><td>2026-09</td><td class="n">21</td><td class="n">33.5h</td><td class="n">96%</td><td class="n">2</td><td class="n">0</td><td><span class="chip good">✓ 10.02</span></td></tr>
+  <tr><td>2026-08</td><td class="n">20</td><td class="n">30.0h</td><td class="n">86%</td><td class="n">0</td><td class="n">1</td><td><span class="chip good">✓ 09.01</span></td></tr></tbody></table></div>
+  <div class="card"><h3>고정 OT 35h 대비</h3><div class="hb" style="--c:#6a4ce2"><div class="hr"><span class="nm">11월</span><i style="width:90%"></i><span>90%</span></div><div class="hr"><span class="nm">10월</span><i style="width:80%"></i><span>80%</span></div><div class="hr"><span class="nm">9월</span><i style="width:96%"></i><span>96%</span></div><div class="hr"><span class="nm">8월</span><i style="width:86%"></i><span>86%</span></div></div></div></div>`},
+{id:'fund',name:'정부지원금 현황',ic:'₩',c:'#008a17',tag:'정부지원금 현황',title:'입금 예정부터 증빙 회신까지',
+ problem:'입금 예정 안내 → 입금 확인 → 증빙 PDF 회신 과정이 메일함 곳곳에 분산. 건별 진행 상태 파악 어려움.',
+ built:['입금 예정 등록 → 자금팀 메일 초안 → 입금 확인 순서로 상태 관리','고용24 PDF·캡처를 끌어다 놓으면 한 PDF로 합침','금액 칸에 직접 형광펜 표시 후 원래 메일에 전체 회신 초안','건마다 증빙 PDF 보관'],
+ tools:['Outlook COM','pdf-lib','Windows.Data.Pdf'],
+ screen:`<div class="ph"><div><h1>정부지원금 현황</h1><p>입금 예정 등록 → 자금팀 메일 → 입금 확인</p></div><div class="r"><span class="btn">✉ 자금팀 메일</span><span class="btn pri">+ 입금 예정</span></div></div>
+ <div class="gr c3"><div class="card kpi"><div class="lbl">입금 대기</div><div class="val" style="color:#008a17">2<small>건</small></div></div><div class="card kpi"><div class="lbl">증빙 회신 대기</div><div class="val">1<small>건</small></div></div><div class="card kpi"><div class="lbl">환급 누락</div><div class="val">0<small>건</small></div></div></div>
+ <div class="tw" style="margin-top:12px"><table><thead><tr><th>사업</th><th>세부</th><th class="n">대상</th><th>상태</th><th>증빙</th><th></th></tr></thead><tbody>
+ <tr><td>청년일자리</td><td>3차 지급</td><td class="n">2명</td><td><span class="chip warn"><span class="dot" style="background:#fbb315"></span>입금 대기</span></td><td class="dim">-</td><td><span class="btn">입금 확인</span></td></tr>
+ <tr><td>일학습병행</td><td>훈련비</td><td class="n">4명</td><td><span class="chip warn"><span class="dot" style="background:#fbb315"></span>입금 대기</span></td><td class="dim">-</td><td><span class="btn">입금 확인</span></td></tr>
+ <tr><td>고령자 고용</td><td>4분기</td><td class="n">1명</td><td><span class="chip good"><span class="dot" style="background:#0aac23"></span>입금 확인</span></td><td class="dim">-</td><td><span class="btn pri">증빙 회신</span></td></tr>
+ <tr><td>육아휴직 대체</td><td>10월분</td><td class="n">1명</td><td><span class="chip gray">증빙 완료</span></td><td>📎 PDF</td><td></td></tr></tbody></table></div>`}
+];
+const side=document.getElementById('side'),scr=document.getElementById('screen'),notes=document.getElementById('notes');
+side.innerHTML=M.map((m,i)=>`<button role="tab" id="tab-${m.id}" aria-selected="false" data-i="${i}" style="--c:${m.c}"><span class="ic">${m.ic}</span>${m.name}</button>${i===0?'<div class="sep"></div>':''}`).join('');
+const tabs=[...side.querySelectorAll('button')];
+let cur=0;
+const show=(i,scroll)=>{
+ cur=(i+M.length)%M.length;const m=M[cur];
+ tabs.forEach((b,j)=>{b.setAttribute('aria-selected',j===cur);b.tabIndex=j===cur?0:-1});
+ if(scroll)tabs[cur].scrollIntoView({block:'nearest',inline:'nearest'});
+ scr.innerHTML=m.screen;
+ notes.style.setProperty('--c',m.c);
+ notes.innerHTML=`<div><p class="tag"><i></i>${String(cur+1).padStart(2,'0')} / ${String(M.length).padStart(2,'0')} · ${m.tag}</p><h3>${m.title}</h3>${m.pain?`<p class="pain">${m.pain}</p>`:''}</div>
+ <div><dl style="margin:0"><dt>왜 만들었나</dt><dd>${m.problem}</dd></dl></div>
+ <div><dl style="margin:0"><dt>무엇을 하나</dt><dd><ul>${m.built.map(b=>`<li>${b}</li>`).join('')}</ul></dd></dl>
+ <div class="tools">${m.tools.map(t=>`<span>${t}</span>`).join('')}</div>
+ <div class="pager"><button type="button" id="prev">← 이전</button><button type="button" id="next">다음 →</button></div></div>`;
+ document.getElementById('prev').onclick=()=>show(cur-1,true);
+ document.getElementById('next').onclick=()=>show(cur+1,true);
+};
+side.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+side.addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();show(cur+d,true);tabs[cur].focus()}});
+show(0);
+
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기')});
+menu.addEventListener('click',e=>{if(e.target.closest('a')){menu.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+
+const C=[
+ {k:'휴가·연차',p:[1,1,1,0],t:'연차 문의 응대와 연말 정산',
+  b:[['직원 문의 접수','메신저','m'],['연차 엑셀 열기','엑셀','m'],['그룹웨어 결재 조회','그룹웨어','m'],['두 기록 눈으로 대조','엑셀 ↔ 그룹웨어','m'],['입사일 기준 직접 계산','계산기','m'],['회신','메신저','m']],
+  bp:'누락·이중 입력은 연말 정산 때에야 발견',
+  a:[['그룹웨어 데이터 가져오기','북마크 1회','h'],['결재 중 제외·중복 정리','자동 대조','a'],['입사일 기준 실제 잔여 계산','자동','a'],['잔여 확인 후 회신','워크보드','h'],['연말 정산 엑셀 생성','원본 양식 그대로','a']],
+  d:'연차 원본이 엑셀과 그룹웨어 두 곳. 그룹웨어 잔여는 회계연도 기준이라 직원이 보는 숫자와 실제 연차가 다름.',
+  f:'그룹웨어를 원본으로 삼아 자동으로 끌어오고, 입사일 기준 실제 잔여를 그룹웨어 잔여 옆에 나란히 표시.',
+  h:'가져오기 버튼 누르기, 연말 엑셀을 담당자에게 넘기기 전 최종 확인.'},
+ {k:'면접 운영',p:[0,1,0,1],t:'면접 당일 브리핑과 안내 메일',
+  b:[['그날 면접 확인','그리팅','m'],['평가자별 정보 정리','메모','m'],['브리핑 메일 작성·발송','Outlook','m'],['면접비 수령증 작성','워드','m'],['새 일정마다 안내 메일 작성','Outlook','m']],
+  bp:'면접이 몰린 날일수록 누락 위험',
+  a:[['매일 08:00 그리팅 조회','작업 스케줄러','a'],['평가자별 브리핑 발송','자동','a'],['수령증 날짜 폴더에 생성','자동','a'],['새 면접 감지·안내 초안','자동','a'],['초안 검수 후 발송','담당자','h']],
+  d:'매일 같은 순서로 반복되는 일인데, 시작 신호가 담당자의 기억.',
+  f:'시간(매일 08시)과 이벤트(새 면접 등록)를 트리거로 삼아 조회·작성·생성까지 자동화.',
+  h:'면접관에게 나가는 안내 메일은 반드시 미리보기로 확인 후 발송.'},
+ {k:'채용 보고',p:[0,1,1,0],t:'주간 채용 현황 보고',
+  b:[['그리팅 공고별 진행 확인','그리팅','m'],['보고 표에 옮겨 적기','엑셀','m'],['상태·담당·팀 정리','엑셀','m'],['메일에 붙여 서식 다듬기','Outlook','m']],
+  bp:'매주 같은 표를 처음부터 다시 작성',
+  a:[['진행 중 공고 가져오기','그리팅 API','a'],['보고 표 자동 구성','진행·보류·완료','a'],['다르게 보고할 칸만 수정','워크보드','h'],['표 복사 → 메일','서식 유지','a']],
+  d:'데이터는 이미 채용 시스템에 있는데, 보고 양식으로 옮기는 데 시간이 듦.',
+  f:'API로 가져와 기존 주간 보고 양식 그대로 표를 만들고, 메일에 붙여도 서식이 깨지지 않게 출력.',
+  h:'시스템 값과 다르게 보고해야 하는 칸만 직접 수정. 수정값이 우선 적용.'},
+ {k:'근태 지각',p:[0,1,1,0],t:'월간 지각 현황 보고',
+  b:[['근태 raw 내려받기','근태 시스템','m'],['인원별 지각 횟수 세기','엑셀','m'],['회사 기준으로 보정','09:00 정각 제외','m'],['보고용 표·그래프 꾸미기','PPT','m']],
+  bp:'매달 반복, 기준 적용이 사람마다 다를 위험',
+  a:[['이번 달 지각 조회','근태 시스템 API','a'],['회사 기준 자동 집계','반복 지각 강조','a'],['부서장 검토 대상 확인','담당자','h'],['보고용 한 장 PNG','PPT에 바로','a']],
+  d:'집계 기준(정각 출근 제외 등)이 사람 손에 있어 매번 같은 작업과 판단을 반복.',
+  f:'기준을 코드로 고정해 집계를 자동화하고, 보고서는 PPT에 바로 붙는 이미지 한 장으로 출력.',
+  h:'최다·반복 지각자를 부서장 검토로 올릴지 판단.'},
+ {k:'정부지원금',p:[1,0,1,1],t:'지원금 입금 확인과 증빙 회신',
+  b:[['입금 예정 안내 메일 작성','Outlook','m'],['입금 여부 추적','메일함·엑셀','m'],['고용24 증빙 캡처 모으기','캡처','m'],['PDF로 합치기','PDF 툴','m'],['원래 메일 찾아 회신','Outlook','m']],
+  bp:'건별 진행 상태가 메일함 곳곳에 흩어짐',
+  a:[['입금 예정 등록','워크보드','h'],['자금팀 메일 초안','자동','a'],['입금 확인 표시','클릭 1회','h'],['증빙 끌어다 놓기 → PDF','자동 병합','a'],['원래 메일에 회신 초안','자동 검색','a']],
+  d:'한 건의 진행 상태가 메일·엑셀·PDF 폴더에 나뉘어 있어 어디까지 했는지 확인이 어려움.',
+  f:'건마다 상태(예정 → 메일 → 입금 → 증빙)를 한 줄로 관리하고, 메일 초안·PDF 병합·회신 메일 찾기를 자동화.',
+  h:'입금 사실 확인, 증빙의 금액 칸 표시, 최종 발송.'},
+ {k:'입퇴사·인원',p:[1,1,0,1],t:'입퇴사 공유와 오늘 재직 인원',
+  b:[['입사·전환·퇴사 이력 모으기','엑셀 탭·메일','m'],['재직 명단에 수기 가감','엑셀','m'],['수습 만료일 직접 계산','달력','m'],['공유 메일 표 작성','Outlook','m']],
+  bp:'명단은 받은 날에 멈춰 있고, 만료일은 기억에 의존',
+  a:[['등록 폼에 1회 입력','워크보드','h'],['재직 인원·조직도 자동 반영','자동','a'],['수습 만료 D-14 알림','자동','a'],['공유 메일 초안','지난 건만','a']],
+  d:'한 사람의 입사 기록이 여러 현황에 필요한데, 현황마다 따로 옮겨 적음.',
+  f:'입력은 한 번, 재직 인원·수습 알림·연차·공유 메일이 같은 기록을 참조.',
+  h:'최초 등록과 공유 메일 발송.'}
+];
+document.getElementById('mx').innerHTML=C.map(c=>`<tr><td>${c.k}</td>${c.p.map(v=>`<td>${v?'<i title="해당"></i>':'<span style="color:#c4c4c4">·</span>'}</td>`).join('')}</tr>`).join('');
+const cb=document.getElementById('cases'),cs=document.getElementById('case');
+cb.innerHTML=C.map((c,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${c.k}</button>`).join('');
+const cbt=[...cb.querySelectorAll('button')];
+const steps=a=>a.map(([t,s,k])=>`<div class="s ${k}">${t}<small>${s}</small></div>`).join('<span class="ar">→</span>');
+const hand=a=>a.filter(x=>x[2]!=='a').length;
+const showC=i=>{const c=C[i];
+ cbt.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+ cs.innerHTML=`<div class="ttl"><h4>${c.t}</h4><div class="score"><div><b>${hand(c.b)} → ${hand(c.a)}</b><span>사람이 하는 단계</span></div><div><b>${c.a.filter(x=>x[2]==='a').length}</b><span>자동화한 단계</span></div></div></div>
+ <div class="lane before"><b>BEFORE</b><div class="st">${steps(c.b)}<p class="pain">${c.bp}</p></div></div>
+ <div class="lane after"><b>AFTER</b><div class="st">${steps(c.a)}</div></div>
+ <dl class="why3"><div><dt>진단</dt><dd>${c.d}</dd></div><div><dt>개선</dt><dd>${c.f}</dd></div><div><dt>사람에게 남긴 판단</dt><dd>${c.h}</dd></div></dl>`;
+};
+cb.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showC(+b.dataset.i)});
+cb.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(cbt.findIndex(b=>b.getAttribute('aria-selected')==='true')+d+C.length)%C.length;showC(n);cbt[n].focus()}});
+showC(0);
+
+const O=[
+ ['매일 08시 면접 브리핑','매일 아침 그날 면접을 그리팅에서 조회해 평가자별 브리핑 메일 자동 발송. 면접비 수령증도 날짜 폴더에 자동 생성.','08:00 → 그리팅 조회 → 평가자별 메일 → 수령증'],
+ ['면접 안내 메일','새 면접 일정 감지 시 면접관 안내 메일 생성, 담당자에게 미리보기 먼저 발송. 확인 후 면접관에게 일괄 발송.','새 면접 감지 → 미리보기 → 확인 후 발송'],
+ ['채용 기안서','같은 담당의 직전 기안서 인원 현황을 참고해 채용 기안서 초안 생성. 문서번호 등 확정값은 직접 입력.','공고 정보 → 직전 기안서 참고 → 초안'],
+ ['업무 메일 분류','일학습병행·협력사 교육 등 지정 메일함만 읽어 답장·일정·할 일·보관 후보로 분류, 30분 간격 알림.','지정 폴더 → 분류 → 할 일 브리핑']
+];
+document.getElementById('others').innerHTML=O.map(([t,p,f])=>`<article><h3>${t}</h3><p>${p}</p><p class="fl">${f}</p></article>`).join('');
+}
+</script>
+</body>
+</html>
