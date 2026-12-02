@@ -177,14 +177,6 @@ a{color:inherit;text-decoration:none}
 .diag p{font-size:14px;color:#444}
 .diag .fix{margin-top:12px;padding-top:10px;border-top:1px solid var(--soft);font-size:13.5px;font-weight:700}
 .diag .fix span{display:inline-block;background:#000;color:#fff;padding:1px 7px;margin-right:6px;font-size:11.5px}
-.mx{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:44px}
-.mx th,.mx td{border-bottom:1px solid var(--soft);padding:10px 8px;text-align:center}
-.mx th{font-size:12.5px;font-weight:700;vertical-align:bottom}
-.mx th:first-child,.mx td:first-child{text-align:left;padding-left:0;font-weight:700;white-space:nowrap}
-.mx thead tr{border-bottom:1px solid #000}
-.mx td i{display:inline-block;width:16px;height:16px;background:#000}
-.mx td i.o{background:#fff;border:1px solid #000}
-.mxw{overflow-x:auto}
 .cases{display:flex;gap:0;border:1px solid #000;overflow-x:auto;margin-bottom:0}
 .cases button{all:unset;cursor:pointer;flex:1 0 auto;text-align:center;padding:12px 16px;font-size:14px;font-weight:700;border-right:1px solid #000;white-space:nowrap}
 .cases button:last-child{border-right:0}
@@ -333,9 +325,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betw
    <div><p class="n">PATTERN 4</p><h4>후속 조치를<br>기억에 의존</h4><p>수습 만료, 미공유, 증빙 회신처럼 날짜가 지나야 생각나는 일.</p><p class="fix"><span>해결</span>트리거·알림 자동화</p></div>
   </div>
 
-  <div class="mxw"><table class="mx">
-   <thead><tr><th>업무</th><th>1 데이터 분산</th><th>2 옮겨 적기·대조</th><th>3 보고 재가공</th><th>4 기억 의존</th></tr></thead>
-   <tbody id="mx"></tbody></table></div>
+
 
   <div class="cases" role="tablist" aria-label="개선 사례" id="cases"></div>
   <div class="case" id="case" role="tabpanel"></div>
@@ -561,7 +551,6 @@ const C=[
   f:'입력은 한 번, 재직 인원·수습 알림·연차·공유 메일이 같은 기록을 참조.',
   h:'최초 등록과 공유 메일 발송.'}
 ];
-document.getElementById('mx').innerHTML=C.map(c=>`<tr><td>${c.k}</td>${c.p.map(v=>`<td>${v?'<i title="해당"></i>':'<span style="color:#c4c4c4">·</span>'}</td>`).join('')}</tr>`).join('');
 const cb=document.getElementById('cases'),cs=document.getElementById('case');
 cb.innerHTML=C.map((c,i)=>`<button role="tab" aria-selected="false" data-i="${i}">${c.k}</button>`).join('');
 const cbt=[...cb.querySelectorAll('button')];
